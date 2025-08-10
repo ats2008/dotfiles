@@ -1,0 +1,293 @@
+# Setup the connection re-use
+# ControlMaster auto
+# Path to Control Socket
+# 	%l: local host name
+# 	%h: target host name
+# 	%p: port
+# 	%r: remote login
+# ControlPath ~/.ssh/master_%l_%h_%p_%r
+
+
+
+#   ----------------   CMS  ----------------------
+
+Host lxplusR
+    User                        rsaxena
+    Hostname                    lxplus.cern.ch
+    GSSAPITrustDns              yes
+    GSSAPIAuthentication        yes
+    GSSAPIDelegateCredentials   yes
+    StrictHostKeyChecking       no
+    UserKnownHostsFile          /dev/null
+	ControlMaster               auto
+	ControlPath                 ~/.ssh/sockets/%r@%h-%p
+	ControlPersist              6000
+
+
+Host lxplusA
+    User                        atjaiswa
+    Hostname                    lxplus.cern.ch
+    GSSAPITrustDns              yes
+    GSSAPIAuthentication        yes
+    GSSAPIDelegateCredentials   yes
+    StrictHostKeyChecking       no
+    UserKnownHostsFile          /dev/null
+	ControlMaster               auto
+	ControlPath                 ~/.ssh/sockets/%r@%h-%p
+	ControlPersist              6000
+
+Host lxplusS
+    User                        mukherje
+    Hostname                    lxplus.cern.ch
+    GSSAPITrustDns              yes
+    GSSAPIAuthentication        yes
+    GSSAPIDelegateCredentials   yes
+    StrictHostKeyChecking       no
+    UserKnownHostsFile          /dev/null
+	ControlMaster               auto
+	ControlPath                 ~/.ssh/sockets/%r@%h-%p
+	ControlPersist              6000
+
+Host lxplus8
+    User                        athachay
+    Hostname                    lxplus8.cern.ch
+    GSSAPITrustDns              yes
+    GSSAPIAuthentication        yes
+    GSSAPIDelegateCredentials   yes
+    StrictHostKeyChecking       no
+    UserKnownHostsFile          /dev/null
+	ControlMaster               auto
+	ControlPath                 ~/.ssh/sockets/%r@%h-%p
+	ControlPersist              6000
+
+
+
+Host lxplus-gpu
+    User                        athachay
+    Hostname                    lxplus-gpu.cern.ch
+    GSSAPITrustDns              yes
+    GSSAPIAuthentication        yes
+    GSSAPIDelegateCredentials   yes
+    StrictHostKeyChecking       no
+    UserKnownHostsFile          /dev/null
+	ControlMaster               auto
+	ControlPath                 ~/.ssh/sockets/%r@%h-%p
+	ControlPersist              6000
+
+
+
+Host lxplus
+    User                        athachay
+    Hostname                    lxplus.cern.ch
+    GSSAPITrustDns              yes
+    GSSAPIAuthentication        yes
+    GSSAPIDelegateCredentials   yes
+    StrictHostKeyChecking       no
+    UserKnownHostsFile          /dev/null
+	ControlMaster               auto
+	ControlPath                 ~/.ssh/sockets/%r@%h-%p
+	ControlPersist              6000
+
+
+Host cern7
+    User                        athachay
+    Hostname                    lxplus7.cern.ch
+#    DynamicForward              1080
+    ProxyCommand                none
+	Protocol                    2
+    ForwardAgent                yes
+    ForwardX11Trusted           yes
+    PubkeyAuthentication        no
+    GSSAPITrustDns              yes
+    GSSAPIAuthentication        yes
+    GSSAPIDelegateCredentials   yes
+#	ControlMaster               auto
+#	ControlPath                 ~/.ssh/sockets/%r@%h-%p
+#	ControlPersist              600
+
+
+
+Host cern
+    User                        athachay
+    Hostname                    lxplus.cern.ch
+#    DynamicForward              1080
+    ProxyCommand                none
+	Protocol                    2
+    ForwardAgent                yes
+    ForwardX11Trusted           yes
+    PubkeyAuthentication        no
+    GSSAPITrustDns              yes
+    GSSAPIAuthentication        yes
+    GSSAPIDelegateCredentials   yes
+#	ControlMaster               auto
+#	ControlPath                 ~/.ssh/sockets/%r@%h-%p
+#	ControlPersist              600
+
+#Host cms cms.cern.ch cmsusr.cern.ch
+#        User                        athachay
+#        Hostname                    cmsusr.cern.ch
+#        DynamicForward              1081
+#        ProxyCommand                /bin/nc -X 5 -x localhost:1080 %h %p
+#        ForwardAgent                yes
+#        ForwardX11Trusted           yes
+#        PubkeyAuthentication        yes
+#        # X2Go servers at Point 5
+#        LocalForward                 6122 cc7x2go01.cms:22
+#        LocalForward                 6222 cc7x2go02.cms:22
+#        LocalForward                 6322 cc7x2go03.cms:22
+#        LocalForward                 6422 cc7x2go04.cms:22
+#        LocalForward                 6522 cc7x2go05.cms:22
+#        LocalForward                 6622 cc7x2go06.cms:22
+#
+#Host *.cern.ch
+#        User                        athachay
+#        ProxyCommand                /bin/nc -X 5 -x localhost:1080 %h %p
+#        ForwardAgent                yes
+#        ForwardX11Trusted           yes
+#        PubkeyAuthentication        no
+#
+#Host *.cms
+#        User                        athachay
+#        ProxyCommand                /bin/nc -X 5 -x localhost:1081 %h %p
+#        ForwardAgent                yes
+#        ForwardX11Trusted           yes
+#        PubkeyAuthentication        yes
+
+# -------  UI  --------
+Host ui
+	User		athachay
+	Hostname	ui.indiacms.res.in
+    ForwardAgent                yes
+	ControlMaster               auto
+	ControlPath                 ~/.ssh/sockets/%r@%h-%p
+	ControlPersist              6000
+
+Host uin
+	User		                athachay
+    Port                        58232
+	Hostname                    144.16.111.6
+    ForwardAgent                yes
+	ControlMaster               auto
+	ControlPath                 ~/.ssh/sockets/%r@%h-%p
+	ControlPersist              6000
+
+
+Host ui2
+	User		athachay
+	Hostname	ui3.indiacms.res.in
+    ForwardAgent                yes
+	ControlMaster               auto
+	ControlPath                 ~/.ssh/sockets/%r@%h-%p
+	ControlPersist              6000
+
+Host ui3
+	User		athachay
+	Hostname	ui3.indiacms.res.in
+    ForwardAgent                yes
+	ControlMaster               auto
+	ControlPath                 ~/.ssh/sockets/ui3
+	ControlPersist              6000
+
+
+Host mcm
+	User		asugunan
+	Hostname	wn277.indiacms.res.in
+    ForwardAgent                yes
+
+Host igpu
+	User		asugunan
+	Hostname	gpu01.indiacms.res.in
+    ForwardAgent                yes
+
+Host igpu02
+	User		asugunan
+	Hostname	gpu02.indiacms.res.in
+    ForwardAgent                yes
+
+Host hfGPU
+	User		aghodgao
+	Hostname	gpu01.indiacms.res.in
+    ForwardAgent                yes
+
+Host mkd214
+# 158.144.54.154
+    User nagaraj
+    Hostname ehep154.ehep.tifr.res.in
+    ForwardAgent                yes
+
+Host shomopc
+    User aravind
+    Hostname 158.144.54.183
+    ForwardAgent                yes
+
+Host balapc
+    User aravind
+    Hostname 158.144.54.197
+    ForwardAgent                yes
+
+Host bitsmith
+    User aravind
+    Hostname  158.144.55.135
+    ForwardAgent                yes
+
+Host whepp
+    User user1
+    Hostname ui3.indiacms.res.in
+    ForwardAgent                yes
+
+
+Host mkd214
+# 158.144.54.154
+    User nagaraj
+    Hostname ehep154.ehep.tifr.res.in
+    ForwardAgent                yes
+
+
+# - - - - - - - - - - - - FNAL  - - - - - - - - - - - - - - - - - -
+Host cmslpc*.fnal.gov
+    GSSAPIAuthentication yes
+    GSSAPIDelegateCredentials yes
+    StrictHostKeyChecking no
+    UserKnownHostsFile /dev/null
+
+HOST fnal
+	User		asugunan	
+	Hostname	cmslpc-sl7.fnal.gov
+
+HOST kenobi
+	User		petalinux
+	Hostname	kenobi
+
+
+HOST d212
+	User aravind
+	Hostname 158.144.54.198
+
+HOST tifrGW
+	User aravind.s
+    Port      4748
+	Hostname gwssh.tifr.res.in
+	ControlMaster               auto
+	ControlPath                 ~/.ssh/sockets/%r@%h-%p
+	ControlPersist              6000
+
+HOST rd212
+	User aravind
+	Hostname 158.144.54.198
+    ProxyJump tifrGW
+
+HOST dth800
+    User     athachay
+    Hostname dth-p1-v2-20.cern.ch 
+	ControlMaster               auto
+	ControlPath                 ~/.ssh/sockets/%r@%h-%p
+	ControlPersist              6000
+
+HOST fwb40
+    User     athachay
+    Hostname pcms-cmgos-fw1.cern.ch
+	ControlMaster               auto
+	ControlPath                 ~/.ssh/sockets/%r@%h-%p
+	ControlPersist              6000
+
+
